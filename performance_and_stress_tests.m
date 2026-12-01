@@ -160,6 +160,7 @@ STRESS.elapsed_s       = elapsed_total;
 % -------------------------------------------------------------------------
 if show_plots
     t = ENV.t;
+    short_lbl = {'S1 Nom', 'S2 +\DeltaJ', 'S3 Storm', 'S4 Sens', 'S5 Outage', 'S6 Worst'};
     fig = figure('Name','M5 — Closed-Loop Stress & Robustness Analysis (S1-S6)', ...
                  'NumberTitle','off', 'Position',[70 60 1320 700], 'Color','w');
 
@@ -168,10 +169,7 @@ if show_plots
     hb = bar(rmse_table, 0.75);
     set(hb(1), 'FaceColor', [0 0.447 0.741]);
     set(hb(2), 'FaceColor', [0.850 0.325 0.098]);
-    set(gca, 'XTick', 1:N_scen, 'XTickLabel', scenarios);
-    if exist('xtickangle', 'file') || exist('xtickangle', 'builtin')
-        xtickangle(18);
-    end
+    set(gca, 'XTick', 1:N_scen, 'XTickLabel', short_lbl);
     ylabel('Steady-State Pointing RMSE [deg]');
     title('Closed-Loop Pointing RMSE Across All 6 Stress Scenarios');
     legend('UKF + PD', 'UKF + SMC (tanh)', 'Location','northwest');
@@ -218,19 +216,16 @@ if show_plots
            'SMC (S3 Storm)', 'SMC (S6 Worst Case)', 'Location','northeast');
     ylim([5e-3, 25]); grid on; hold off;
 
-    % Subplot 4: Transient Overshoot [%] & Settling Time [s] Comparison
+    % Subplot 4: Transient Overshoot [%] Comparison Across Stress Scenarios
     subplot(2,2,4);
-    hb2 = bar(settle_table, 0.75);
+    hb2 = bar(overshoot_table, 0.75);
     set(hb2(1), 'FaceColor', [0.25 0.55 0.82]);
     set(hb2(2), 'FaceColor', [0.90 0.45 0.20]);
-    set(gca, 'XTick', 1:N_scen, 'XTickLabel', scenarios);
-    if exist('xtickangle', 'file') || exist('xtickangle', 'builtin')
-        xtickangle(18);
-    end
-    ylabel('Settling Time (< 1.0^\circ) [s]');
-    title('Slew Acquisition Settling Time Across Stress Scenarios');
+    set(gca, 'XTick', 1:N_scen, 'XTickLabel', short_lbl);
+    ylabel('Transient Overshoot [%]');
+    title('Slew Transient Overshoot Across Stress Scenarios');
     legend('UKF + PD', 'UKF + SMC', 'Location','northwest');
-    ylim([0, max(settle_table(:))*1.22]);
+    ylim([0, max(overshoot_table(:))*1.25]);
     grid on;
 
     if exist('sgtitle', 'file') || exist('sgtitle', 'builtin')
