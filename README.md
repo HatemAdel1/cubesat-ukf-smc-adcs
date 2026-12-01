@@ -2,7 +2,7 @@
 
 ![MATLAB](https://img.shields.io/badge/MATLAB-R2021a%2B-orange?logo=mathworks)
 ![License](https://img.shields.io/badge/License-MIT-blue)
-![Status](https://img.shields.io/badge/Status-In%20Progress%20%28M0--M1%20Complete%29-yellow)
+![Status](https://img.shields.io/badge/Status-In%20Progress%20%28M0--M2%20Complete%29-yellow)
 ![Orbit](https://img.shields.io/badge/LEO-550%20km%20SSO-informational)
 ![Control](https://img.shields.io/badge/Control-SMC%20vs%20PD%20%2B%20RW-purple)
 
@@ -57,12 +57,25 @@
 | :--- | :--- | :--- | :---: |
 | **M0** | `closed_loop_environment.m`, `compute_disturbance_torques.m` | 550 km SSO orbit, LVLH Nadir reference, 6U CubeSat inertia, RW & sensor specs, and 3 LEO disturbance models (GG + SRP + Magnetic) | ✅ Done |
 | **M1** | `imu_and_star_tracker_simulation.m`, `sensor_model_step.m` | Common Random Number (CRN) noise & bias generator + online closed-loop IMU (10 Hz) & Star Tracker (1 Hz) measurement model | ✅ Done |
-| **M2** | `unscented_kalman_filter.m`, `ukf_attitude_step.m` | Online 6-state Error-State UKF step with Joseph-form covariance update and `nearestSPD` protection | ⏳ Next |
-| **M3a** | `pd_attitude_controller.m` | Quaternion PD baseline controller with gyroscopic feedforward decoupling | ⏳ Planned |
-| **M3b** | `smc_attitude_controller.m` | Quaternion Sliding Mode Controller with continuous boundary layer (`sat`/`tanh`) for chattering-free RW actuation | ⏳ Planned |
+| **M2** | `unscented_kalman_filter.m`, `ukf_attitude_step.m` | Vectorized online 6-state Error-State UKF step (`0.0051°` / `18.5"` RMSE, Joseph-form covariance + `nearestSPD` protection) | ✅ Done |
+| **M3a** | `pd_attitude_controller.m` | Quaternion PD baseline controller with gyroscopic feedforward decoupling | ⏳ Next |
+| **M3b** | `smc_attitude_controller.m` | Quaternion Sliding Mode Controller with continuous boundary layer (`sat`/`tanh`) for chattering-free RW actuation | ⏳ Next |
 | **M4** | `reaction_wheel_dynamics.m`, `run_closed_loop_sim.m` | 3-axis Reaction Wheel actuator dynamics, RK4 rigid-body propagation, and fair head-to-head UKF+PD vs UKF+SMC execution | ⏳ Planned |
 | **M5** | `performance_and_stress_tests.m` | Settling time, overshoot, pointing RMSE, RMS torque, chattering index + stress tests ($\Delta J = +25\%$, $\times 10$ disturbances, sensor degradation, ST outage) | ⏳ Planned |
 | **M6** | `monte_carlo_validation.m` | 50-run Monte Carlo statistical validation (Wilcoxon signed-rank test & Cohen's *d*) | ⏳ Planned |
+
+---
+
+## Generated Simulation Figures (300 DPI)
+
+### Module 2 — 6-State Error-State UKF Verification
+![Module 2 UKF Estimation](figures/m2_ukf_estimation.png)
+
+### Module 1 — IMU Gyroscope & 1 Hz Star Tracker Simulation
+![Module 1 Sensor Simulation](figures/m1_sensors.png)
+
+### Module 0 — 550 km SSO Orbit & LEO Disturbance Environment
+![Module 0 Environment](figures/m0_environment.png)
 
 ---
 

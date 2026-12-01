@@ -349,6 +349,11 @@ if show_plots
     if exist('sgtitle', 'file') || exist('sgtitle', 'builtin')
         sgtitle('Module 0 — Closed-Loop ADCS Orbital & Disturbance Environment');
     end
+
+    fig_dir = fullfile(fileparts(mfilename('fullpath')), 'figures');
+    if ~exist(fig_dir, 'dir'), mkdir(fig_dir); end
+    set(gcf, 'Color', 'w');
+    print(gcf, fullfile(fig_dir, 'm0_environment.png'), '-dpng', '-r300');
 end
 
 fprintf('\n[M0] Done. ENV struct ready with %d fields.\n\n', length(fieldnames(ENV)));

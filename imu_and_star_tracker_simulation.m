@@ -230,6 +230,11 @@ if show_plots
     if exist('sgtitle', 'file') || exist('sgtitle', 'builtin')
         sgtitle('Module 1 — Online IMU Gyroscope & Star Tracker Simulation');
     end
+
+    fig_dir = fullfile(fileparts(mfilename('fullpath')), 'figures');
+    if ~exist(fig_dir, 'dir'), mkdir(fig_dir); end
+    set(gcf, 'Color', 'w');
+    print(gcf, fullfile(fig_dir, 'm1_sensors.png'), '-dpng', '-r300');
 end
 
 fprintf('[M1] Done. SENS struct ready for Module 2 (UKF) & Module 4 (Closed-Loop).\n\n');
