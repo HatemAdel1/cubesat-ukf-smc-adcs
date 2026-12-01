@@ -2,7 +2,7 @@
 
 ![MATLAB](https://img.shields.io/badge/MATLAB-R2021a%2B-orange?logo=mathworks)
 ![License](https://img.shields.io/badge/License-MIT-blue)
-![Status](https://img.shields.io/badge/Status-In%20Progress%20%28M0--M4%20Complete%29-yellow)
+![Status](https://img.shields.io/badge/Status-In%20Progress%20%28M0--M5%20Complete%29-yellow)
 ![Orbit](https://img.shields.io/badge/LEO-550%20km%20SSO-informational)
 ![Control](https://img.shields.io/badge/Control-SMC%20vs%20PD%20%2B%20RW-purple)
 
@@ -61,12 +61,15 @@
 | **M3a** | `pd_attitude_controller.m` | Quaternion PD baseline controller with shortest-path unwinding protection & gyroscopic feedforward decoupling | ✅ Done |
 | **M3b** | `smc_attitude_controller.m`, `controller_design_verification.m` | Quaternion Sliding Mode Controller with `tanh(s/phi)` boundary layer (`0.00%` overshoot, chattering-free) | ✅ Done |
 | **M4** | `reaction_wheel_dynamics.m`, `run_closed_loop_sim.m` | 3-axis Reaction Wheel actuator dynamics (50 ms BLDC lag, torque/RPM limits, bearing drag), RK4 rigid-body coupling, and full UKF+PD vs UKF+SMC benchmark | ✅ Done |
-| **M5** | `performance_and_stress_tests.m` | Comprehensive stress & robustness suite ($\Delta J = +25\%$, $\times 10$ disturbances, sensor degradation, Star Tracker outage) | ⏳ Next |
-| **M6** | `monte_carlo_validation.m` | 50-run Monte Carlo statistical validation (Wilcoxon signed-rank test & Cohen's *d*) | ⏳ Planned |
+| **M5** | `performance_and_stress_tests.m` | 6-scenario closed-loop stress & robustness suite (Nominal, $+25\%$ $\Delta J$, $\times 10$ Torque Storm, Degraded Sensors, ST Outage, Worst Case) | ✅ Done |
+| **M6** | `monte_carlo_validation.m`, `run_full_simulation.m` | 50-run Monte Carlo statistical validation (Wilcoxon signed-rank test & Cohen's *d*) + Master Script & CI | ⏳ Next |
 
 ---
 
 ## Generated Simulation Figures (300 DPI)
+
+### Module 5 — Closed-Loop Stress & Robustness Analysis (`S1 – S6`)
+![Module 5 Stress Robustness](figures/m5_stress_robustness.png)
 
 ### Module 4 — Full Closed-Loop ADCS: UKF + Reaction Wheels (PD vs SMC)
 ![Module 4 Closed-Loop Comparison](figures/m4_closed_loop_comparison.png)
