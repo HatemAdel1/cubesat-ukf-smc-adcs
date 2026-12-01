@@ -183,11 +183,13 @@ dist.scale_factor   = 1.0;                      % [-]     1.0 nominal (>1 stress
 % -------------------------------------------------------------------------
 % 6.  REACTION WHEEL ASSEMBLY PARAMETERS (Commercial 6U CubeWheel Class)
 % -------------------------------------------------------------------------
-rw.tau_max   = 2.0e-3;              % [N*m]    max torque per axis (+/- 2 mN*m)
-rw.h_max     = 30.0e-3;             % [N*m*s]  max momentum storage (+/- 30 mN*m*s)
-rw.tau_motor = 0.05;                % [s]      motor 1st-order time constant (50 ms)
-rw.J_wheel   = 4.8e-5;              % [kg*m^2] single wheel axial rotor inertia
-rw.rpm_max   = (rw.h_max / rw.J_wheel) * (60 / (2*pi));  % [RPM] (~5968 RPM)
+rw.tau_max     = 2.0e-3;            % [N*m]    max torque per axis (+/- 2 mN*m)
+rw.h_max       = 30.0e-3;           % [N*m*s]  max momentum storage (+/- 30 mN*m*s)
+rw.tau_motor   = 0.05;              % [s]      motor 1st-order time constant (50 ms)
+rw.J_wheel     = 4.8e-5;            % [kg*m^2] single wheel axial rotor inertia
+rw.tau_coulomb = 8.0e-6;            % [N*m]    bearing Coulomb stiction (0.4% of max)
+rw.b_viscous   = 2.0e-8;            % [N*m*s/rad] bearing viscous drag coefficient
+rw.rpm_max     = (rw.h_max / rw.J_wheel) * (60 / (2*pi));  % [RPM] (~5968 RPM)
 
 % -------------------------------------------------------------------------
 % 7.  SENSOR NOISE PARAMETERS (100% Identical to Project 1)

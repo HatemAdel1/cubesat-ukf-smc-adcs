@@ -126,8 +126,8 @@ J_diag = diag(diag(ENV.J_nom));
 params.lambda       = 0.34;                         % [1/s] sliding decay rate
 params.Lambda       = params.lambda * eye(3);       % [3x3] sliding slope
 params.K_reach      = 0.34 * J_diag;                % [N*m*s] exponential rate
-params.K_s          = 1.5e-4 * ones(3, 1);          % [N*m] robust switching gain
-params.phi          = 2.0e-4 * ones(3, 1);          % [rad/s] boundary layer width
+params.K_s          = 8.0e-5 * ones(3, 1);          % [N*m] robust switching gain
+params.phi          = 4.0e-4 * ones(3, 1);          % [rad/s] boundary layer width
 params.layer_type   = 'tanh';                       % 'tanh' | 'sat' | 'sign'
 params.saturate_cmd = false;
 end
