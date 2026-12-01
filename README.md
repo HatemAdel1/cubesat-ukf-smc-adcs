@@ -1,0 +1,71 @@
+# Closed-Loop CubeSat ADCS — UKF + Sliding Mode Control vs PD Control
+
+![MATLAB](https://img.shields.io/badge/MATLAB-R2021a%2B-orange?logo=mathworks)
+![License](https://img.shields.io/badge/License-MIT-blue)
+![Status](https://img.shields.io/badge/Status-In%20Progress%20%28M0%20Complete%29-yellow)
+![Orbit](https://img.shields.io/badge/LEO-550%20km%20SSO-informational)
+![Control](https://img.shields.io/badge/Control-SMC%20vs%20PD%20%2B%20RW-purple)
+
+> A closed-loop Attitude Determination and Control System (ADCS) benchmark for a **6U LEO CubeSat Nadir-Pointing mission**, combining **6-State Error-State UKF** estimation with **Quaternion Sliding Mode Control (SMC)** vs **Quaternion PD Control** and **3-Axis Reaction Wheel** actuation under realistic LEO environmental disturbances.
+
+**Author:** Hatem Adel Saber  
+**Affiliation:** Space Electronics & Communications — Beni Suef University, Egypt  
+**Context:** MSc Research — AI & Nonlinear Attitude Determination and Control Systems (ADCS)  
+**Builds upon:** [`adcs-filter-comparison`](https://github.com/HatemAdel1/adcs-filter-comparison) (DOI: [`10.5281/zenodo.21250688`](https://doi.org/10.5281/zenodo.21250688))
+
+---
+
+## System Architecture
+
+```text
+  Environmental Disturbances (Gravity Gradient + SRP + Residual Magnetic)
+                                     │
+                                     ▼
+  ┌─────────────────────────────────────────────────────────────────────┐
+  │ True Spacecraft Dynamics (Euler Rigid-Body + Gyroscopic RW Coupling)│
+  └───────────────┬─────────────────────────────────────┬───────────────┘
+                  │                                     │
+         ┌────────▼────────┐                   ┌────────▼────────┐
+         │ IMU Gyroscope   │ (10 Hz)           │  Star Tracker   │ (1 Hz, 10"/30")
+         └────────┬────────┘                   └────────┬────────┘
+                  └──────────────────┬──────────────────┘
+                                     ▼
+                    ┌─────────────────────────────────┐
+                    │  6-State Error-State UKF (M2)   │
+                    │  [d_phi(3x1); d_bias(3x1)]      │
+                    └────────────────┬────────────────┘
+                                     │  q_est, omega_est
+                        ┌────────────┴────────────┐
+                        ▼                         ▼
+             ┌────────────────────┐    ┌────────────────────┐
+             │ Quaternion PD (M3a)│    │ Quaternion SMC(M3b)│
+             │ Baseline Feedback  │    │ Boundary-Layer sat │
+             └──────────┬─────────┘    └──────────┬─────────┘
+                        └────────────┬────────────┘
+                                     ▼  tau_cmd
+                    ┌─────────────────────────────────┐
+                    │  3-Axis Reaction Wheels (M4)    │
+                    │  Motor Lag + Torque/Mom Limits  │
+                    └─────────────────────────────────┘
+```
+
+---
+
+## Modular Roadmap
+
+| Module | File(s) | Description | Status |
+| :--- | :--- | :--- | :---: |
+| **M0** | `closed_loop_environment.m`, `compute_disturbance_torques.m` | 550 km SSO orbit, LVLH Nadir reference, 6U CubeSat inertia, RW & sensor specs, and 3 LEO disturbance models (GG + SRP + Magnetic) | ✅ Done |
+| **M1** | `sensor_model_step.m` | Step-by-step online IMU gyroscope (bias random walk + white noise) & 1 Hz Star Tracker measurement model | ⏳ Next |
+| **M2** | `ukf_attitude_step.m` | Online 6-state Error-State UKF step with Joseph-form covariance update and `nearestSPD` protection | ⏳ Planned |
+| **M3a** | `pd_attitude_controller.m` | Quaternion PD baseline controller with gyroscopic feedforward decoupling | ⏳ Planned |
+| **M3b** | `smc_attitude_controller.m` | Quaternion Sliding Mode Controller with continuous boundary layer (`sat`/`tanh`) for chattering-free RW actuation | ⏳ Planned |
+| **M4** | `reaction_wheel_dynamics.m`, `run_closed_loop_sim.m` | 3-axis Reaction Wheel actuator dynamics, RK4 rigid-body propagation, and fair head-to-head UKF+PD vs UKF+SMC execution | ⏳ Planned |
+| **M5** | `performance_and_stress_tests.m` | Settling time, overshoot, pointing RMSE, RMS torque, chattering index + stress tests ($\Delta J = +25\%$, $\times 10$ disturbances, sensor degradation, ST outage) | ⏳ Planned |
+| **M6** | `monte_carlo_validation.m` | 50-run Monte Carlo statistical validation (Wilcoxon signed-rank test & Cohen's *d*) | ⏳ Planned |
+
+---
+
+## License
+
+MIT License — free to use, modify, and distribute with attribution.

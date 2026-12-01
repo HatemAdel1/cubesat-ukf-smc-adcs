@@ -1,0 +1,16 @@
+# MATLAB temporary and autosave files
+*.asv
+*.m~
+*.autosave
+*.mex*
+*.slxc
+slprj/
+
+# Generated workspace data files
+*.mat
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
