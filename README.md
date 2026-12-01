@@ -2,7 +2,7 @@
 
 ![MATLAB](https://img.shields.io/badge/MATLAB-R2021a%2B-orange?logo=mathworks)
 ![License](https://img.shields.io/badge/License-MIT-blue)
-![Status](https://img.shields.io/badge/Status-In%20Progress%20%28M0%20Complete%29-yellow)
+![Status](https://img.shields.io/badge/Status-In%20Progress%20%28M0--M1%20Complete%29-yellow)
 ![Orbit](https://img.shields.io/badge/LEO-550%20km%20SSO-informational)
 ![Control](https://img.shields.io/badge/Control-SMC%20vs%20PD%20%2B%20RW-purple)
 
@@ -56,8 +56,8 @@
 | Module | File(s) | Description | Status |
 | :--- | :--- | :--- | :---: |
 | **M0** | `closed_loop_environment.m`, `compute_disturbance_torques.m` | 550 km SSO orbit, LVLH Nadir reference, 6U CubeSat inertia, RW & sensor specs, and 3 LEO disturbance models (GG + SRP + Magnetic) | ✅ Done |
-| **M1** | `sensor_model_step.m` | Step-by-step online IMU gyroscope (bias random walk + white noise) & 1 Hz Star Tracker measurement model | ⏳ Next |
-| **M2** | `ukf_attitude_step.m` | Online 6-state Error-State UKF step with Joseph-form covariance update and `nearestSPD` protection | ⏳ Planned |
+| **M1** | `imu_and_star_tracker_simulation.m`, `sensor_model_step.m` | Common Random Number (CRN) noise & bias generator + online closed-loop IMU (10 Hz) & Star Tracker (1 Hz) measurement model | ✅ Done |
+| **M2** | `unscented_kalman_filter.m`, `ukf_attitude_step.m` | Online 6-state Error-State UKF step with Joseph-form covariance update and `nearestSPD` protection | ⏳ Next |
 | **M3a** | `pd_attitude_controller.m` | Quaternion PD baseline controller with gyroscopic feedforward decoupling | ⏳ Planned |
 | **M3b** | `smc_attitude_controller.m` | Quaternion Sliding Mode Controller with continuous boundary layer (`sat`/`tanh`) for chattering-free RW actuation | ⏳ Planned |
 | **M4** | `reaction_wheel_dynamics.m`, `run_closed_loop_sim.m` | 3-axis Reaction Wheel actuator dynamics, RK4 rigid-body propagation, and fair head-to-head UKF+PD vs UKF+SMC execution | ⏳ Planned |
