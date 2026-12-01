@@ -1,0 +1,35 @@
+name: ADCS Simulation CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-adcs:
+    name: Verify UKF + SMC vs PD Closed-Loop Benchmark
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install GNU Octave & Scientific Packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq octave octave-statistics octave-control octave-signal
+
+      - name: Run Automated Closed-Loop ADCS Verification Suite
+        run: |
+          octave --no-gui --eval "
+            ENV  = closed_loop_environment(false);
+            SENS = imu_and_star_tracker_simulation(ENV, false);
+            UKF  = unscented_kalman_filter(ENV, SENS, false, false);
+            SIM  = run_closed_loop_sim(ENV, SENS, 'both', false, false);
+            assert(UKF.rmse_deg < 0.02, 'UKF RMSE exceeded 0.02 deg threshold');
+            assert(SIM.SMC.pointing_rmse_deg < 0.05, 'SMC closed-loop RMSE exceeded 0.05 deg');
+            assert(SIM.SMC.pointing_rmse_deg < 0.25 * SIM.PD.pointing_rmse_deg, 'SMC must outperform PD by >75%');
+            assert(SIM.SMC.peak_torque_mNm <= ENV.rw.tau_max * 1e3 + 1e-6, 'RW torque limit violated');
+            fprintf('\n[CI PASS] All ADCS estimation & closed-loop control assertions passed!\n');
+          "
