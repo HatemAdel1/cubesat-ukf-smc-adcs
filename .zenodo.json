@@ -9,6 +9,7 @@
     }
   ],
   "license": "MIT",
+  "version": "1.0.1",
   "keywords": [
     "CubeSat",
     "Spacecraft Attitude Control",
