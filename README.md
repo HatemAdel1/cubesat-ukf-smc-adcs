@@ -1,6 +1,7 @@
 # Closed-Loop CubeSat ADCS — 6-State Error UKF + Sliding Mode Control vs PD
 
 [![ADCS Simulation CI](https://github.com/HatemAdel1/cubesat-ukf-smc-adcs/actions/workflows/ci.yml/badge.svg)](https://github.com/HatemAdel1/cubesat-ukf-smc-adcs/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24756213.svg)](https://doi.org/10.5281/zenodo.24756213)
 ![MATLAB](https://img.shields.io/badge/MATLAB-R2021a%2B-orange?logo=mathworks)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 ![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
@@ -151,7 +152,9 @@ If you use this repository in your research, please cite:
   author    = {Hatem Adel Saber},
   title     = {Closed-Loop CubeSat ADCS: 6-State Error UKF with Quaternion Sliding Mode vs PD Control and Reaction Wheels},
   year      = {2026},
-  url       = {https://github.com/HatemAdel1/cubesat-ukf-smc-adcs}
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24756213},
+  url       = {https://doi.org/10.5281/zenodo.24756213}
 }
 ```
 

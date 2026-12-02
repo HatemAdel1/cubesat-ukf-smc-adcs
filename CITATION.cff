@@ -9,6 +9,7 @@ authors:
 repository-code: "https://github.com/HatemAdel1/cubesat-ukf-smc-adcs"
 url: "https://github.com/HatemAdel1/cubesat-ukf-smc-adcs"
 license: MIT
+doi: "10.5281/zenodo.24756213"
 version: "1.0.2"
 date-released: "2026-12-02"
 keywords:
