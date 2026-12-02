@@ -1,6 +1,9 @@
 {
   "title": "Closed-Loop CubeSat ADCS: 6-State Error UKF with Quaternion Sliding Mode vs PD Control and Reaction Wheels",
   "upload_type": "software",
+  "access_right": "open",
+  "license": "mit",
+  "version": "1.0.2",
   "description": "A statistically validated closed-loop Attitude Determination and Control System (ADCS) benchmark in MATLAB for a 6U LEO CubeSat Nadir-Pointing mission (550 km SSO), integrating an online 6-State Error-State UKF with boundary-layer Quaternion Sliding Mode Control (SMC) vs Quaternion PD Control and 3-axis Reaction Wheel actuation across 6 harsh stress regimes and 50 dispersed Monte Carlo runs (Wilcoxon p = 7.79e-10, Cohen's d = 4.42).",
   "creators": [
     {
@@ -8,8 +11,6 @@
       "affiliation": "Space Electronics & Communications, Beni Suef University, Egypt"
     }
   ],
-  "license": "MIT",
-  "version": "1.0.1",
   "keywords": [
     "CubeSat",
     "Spacecraft Attitude Control",
@@ -24,6 +25,7 @@
     {
       "identifier": "10.5281/zenodo.21250688",
       "relation": "continues",
+      "resource_type": "software",
       "scheme": "doi"
     }
   ]
